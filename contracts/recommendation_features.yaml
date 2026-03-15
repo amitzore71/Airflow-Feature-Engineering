@@ -1,0 +1,66 @@
+feature_set_name: recommendation_features
+owner: ml-platform@example.com
+entities:
+  - user_id
+  - item_id
+schedule: "*/15 * * * *"
+freshness_sla_minutes: 20
+versioning:
+  feature_version: v1
+  compatible_from: "2026-01-01"
+  deprecated_after: null
+
+columns:
+  user_click_rate_1h:
+    null_max_rate: 0.01
+    min: 0.0
+    max: 1.0
+  user_click_rate_24h:
+    null_max_rate: 0.01
+    min: 0.0
+    max: 1.0
+  user_purchase_rate_7d:
+    null_max_rate: 0.02
+    min: 0.0
+    max: 1.0
+  item_ctr_1h:
+    null_max_rate: 0.01
+    min: 0.0
+    max: 1.0
+  item_ctr_24h:
+    null_max_rate: 0.01
+    min: 0.0
+    max: 1.0
+  item_conversion_7d:
+    null_max_rate: 0.02
+    min: 0.0
+    max: 1.0
+  user_item_affinity_7d:
+    null_max_rate: 0.02
+    min: 0.0
+    max: 10000.0
+  user_category_affinity_7d:
+    null_max_rate: 0.02
+    min: 0.0
+    max: 10000.0
+  feature_version:
+    null_max_rate: 0.0
+    max_cardinality: 5
+
+leakage_rules:
+  feature_timestamp_column: feature_event_ts
+  label_timestamp_column: label_ts
+  max_allowed_future_seconds: 0
+
+drift_thresholds:
+  psi_warn: 0.1
+  psi_crit: 0.2
+  ks_pvalue_min: 0.05
+
+publish_policy:
+  canary_percent: 0.1
+  min_canary_sample_size: 200
+  min_canary_parity: 0.99
+  min_canary_key_availability: 0.98
+  max_canary_p95_latency_ms: 50.0
+  rollback_on_parity_drop_below: 0.98
